@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Horizon — Au-delà du cinéma</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preload" as="image" href="assets/intro-sun-layer.png">
+    <link rel="preload" as="image" href="assets/intro-horizon-layer.png">
+    <link rel="preload" as="image" href="assets/intro-wordmark-layer.png">
+  </head>
+
+  <body>
+    <!-- Animation au chargement -->
+    <div id="intro" aria-hidden="true">
+      <svg class="intro-mark" viewBox="0 0 840 280" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="sun-glow">
+            <stop offset="0" stop-color="#ff911f" stop-opacity=".24"/>
+            <stop offset=".55" stop-color="#ff911f" stop-opacity=".12"/>
+            <stop offset="1" stop-color="#ff911f" stop-opacity="0"/>
+          </radialGradient>
+          <clipPath id="sky">
+            <path d="M0 0 H840 V156 Q420 68 0 156 Z"/>
+          </clipPath>
+        </defs>
+        <!-- Le soleil et son halo suivent la trajectoire de l’animation originale. -->
+        <g clip-path="url(#sky)">
+          <g class="intro-sun">
+            <ellipse cx="420" cy="93" rx="123" ry="81" fill="url(#sun-glow)"/>
+            <image href="assets/intro-sun-layer.png" width="840" height="280"/>
+          </g>
+        </g>
+        <!-- Les éléments visibles sont extraits du même logo que celui de la navigation. -->
+        <image href="assets/intro-horizon-layer.png" width="840" height="280"/>
+        <g class="intro-name">
+          <image href="assets/intro-wordmark-layer.png" width="840" height="280"/>
+        </g>
+      </svg>
+      <p class="intro-tagline">Au-delà du cinéma</p>
+    </div>
+
+    <!-- Navigation et recherche rapide -->
+    <header>
+      <nav class="navbar container-fluid px-4 gap-3">
+        <a class="brand" href="#accueil"><img src="assets/logo.png" alt="Horizon"></a>
+        <form id="search" role="search">
+          <div class="filter-wrap">
+            <button id="filter" type="button" aria-expanded="false">Tout <i class="bi bi-chevron-down"></i></button>
+            <div id="options" hidden></div>
+          </div>
+          <input id="query" aria-label="Recherche" placeholder="Recherchez dans Horizon">
+          <button aria-label="Lancer la recherche" type="submit"><i class="bi bi-search"></i></button>
+        </form>
+        <div class="navlinks">
+          <a href="#accueil">Accueil</a>
+          <a href="#catalogue">Catalogue</a>
+          <a href="#recherche">Recherche avancée</a>
+          <a href="#comparateurs">Comparateurs</a>
+          <a href="#relations">Relations</a>
+          <a href="#ma-liste"><i class="bi bi-bookmark"></i> Ma liste <span id="saved-count"></span></a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Contenu affiché par JavaScript -->
+    <main id="app" class="container-fluid px-4 py-4" tabindex="-1"></main>
+
+    <!-- Pied de page et liens d’information -->
+    <footer class="site-footer hz-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a href="#accueil" class="footer-logo" aria-label="Horizon – Accueil"><img src="assets/logo.png" alt="Horizon"></a>
+          <p>Découvrez les films et séries, explorez les filmographies et les liens qui unissent le monde du cinéma.</p>
+        </div>
+        <nav class="footer-column" aria-label="Découvrir Horizon">
+          <h2>Découvrir</h2>
+          <a href="#accueil">Accueil</a>
+          <a href="#catalogue">Catalogue</a>
+          <a href="#recherche">Recherche avancée</a>
+          <a href="#ma-liste">Ma liste</a>
+        </nav>
+        <nav class="footer-column" aria-label="Explorer les relations">
+          <h2>Explorer</h2>
+          <a href="#comparateurs">Comparateurs</a>
+          <a href="#relations">Relations</a>
+        </nav>
+        <nav class="footer-column legal-links" aria-label="Informations du site">
+          <h2>Informations</h2>
+          <a href="#mentions">Mentions légales</a>
+          <a href="#conditions">Conditions d’utilisation</a>
+          <a href="#sources">Sources et crédits</a>
+          <a href="#confidentialite">Confidentialité</a>
+          <a href="#securite">Sécurité</a>
+        </nav>
+        <div class="footer-meta">
+          <small>© 2026 Horizon</small>
+          <button type="button" class="footer-top" aria-label="Retour en haut de page"><i class="bi bi-arrow-up" aria-hidden="true"></i> Retour en haut</button>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Lecteur de bande-annonce -->
+    <dialog id="trailer-dialog" aria-labelledby="trailer-title">
+      <div class="trailer-dialog-head">
+        <h2 id="trailer-title"></h2>
+        <button id="trailer-close" aria-label="Fermer">×</button>
+      </div>
+      <iframe id="trailer-frame" title="Lecteur de bande-annonce" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+      <p id="trailer-notice" class="muted small" role="status"></p>
+      <a id="trailer-external" target="_blank" rel="noopener noreferrer">Regarder sur YouTube si la lecture intégrée est indisponible ↗</a>
+    </dialog>
+
+    <!-- Données et application Horizon -->
+    <script src="data.js"></script>
+    <script src="media.js"></script>
+    <script src="legal.js"></script>
+    <script src="app.js"></script>
+    <script>document.querySelector(".footer-top").addEventListener("click",()=>window.scrollTo({top:0,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}));</script>
+  </body>
+</html>
